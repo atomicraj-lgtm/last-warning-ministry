@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Last Warning Ministry</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a class="brand" href="#home" data-tab="home">Last Warning Ministry</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="active" href="#home" data-tab="home">Home</a>
+        <a href="#ziphunzitso" data-tab="ziphunzitso">Ziphunzitso</a>
+        <a href="#bible-studies" data-tab="bible-studies">Bible Studies</a>
+        <a href="#contact" data-tab="contact">Contact</a>
+        <a href="#admin" data-tab="admin">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Public Site Tabs -->
+  <div id="publicSite">
+    <section id="home" class="hero tab-section" data-section="home">
+      <h1 id="heroTitle">Last Warning Ministry</h1>
+      <p id="heroSubtitle">Messages, Bible studies, and ministry updates</p>
+    </section>
+
+    <section class="welcome-band tab-section" data-section="home">
+      <p class="welcome-label" id="welcomeLabel">Phunziro latsopano</p>
+      <h2 id="welcomeHeading">Welcome</h2>
+    </section>
+
+    <main class="container">
+      <!-- Cholinga (Home tab) -->
+      <section id="cholinga" class="card tab-section" data-section="home">
+        <h3>Cholinga</h3>
+        <p id="welcomeMessage">
+          Last Warning Ministry si mpingo ndi utumiki chabe omwe ukuthandizira kufalitsa uthenga wabwino osatha masiku omaliza ano (Chibvumbulutso 14 Vs 6-10). Last Warning Ministry kukozekeletsa anthu kubwelanso kwa Yesu Khristu!!!!
+        </p>
+
+        <div class="lesson-attachment">
+          <h4>Phunziro Latsopano</h4>
+          <p id="lessonTitle">Chikalata cha Phunziro Latsopano</p>
+          <a
+            id="downloadLessonBtn"
+            class="btn-download"
+            href="files/phunziro-latsopano.pdf"
+            download="Phunziro-Latsopano.pdf"
+          >
+            Tsitsa Phunziro Latsopano (Download)
+          </a>
+        </div>
+      </section>
+
+      <!-- Ziphunzitso tab -->
+      <section id="ziphunzitso" class="card tab-section" data-section="ziphunzitso">
+        <h3>Ziphunzitso</h3>
+        <p id="ziphunzitsoText">Teachings, sermons, and spiritual reflections from Last Warning Ministry.</p>
+      </section>
+
+      <!-- Bible Studies tab -->
+      <section id="bible-studies" class="card tab-section" data-section="bible-studies">
+        <h3>Bible Studies</h3>
+        <p id="bibleStudiesText">Weekly study notes and scripture guides for members.</p>
+        <ul id="materialsList" class="materials-list"></ul>
+      </section>
+
+      <!-- Gallery (shown on Home and Ziphunzitso) -->
+      <section id="gallery" class="card tab-section" data-section="home ziphunzitso">
+        <h3>Ministry Images</h3>
+        <div id="galleryGrid" class="gallery-grid">
+          <figure class="gallery-item">
+            <img src="hero-bg.jpg" alt="Last Warning Ministry banner" />
+            <figcaption>Last Warning Ministry</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Contact tab -->
+      <section id="contact" class="card tab-section" data-section="contact">
+        <h3>Contact Us</h3>
+        <p>Reach Last Warning Ministry directly:</p>
+        <div class="contact-grid">
+          <a class="contact-btn btn-whatsapp" href="https://wa.me/265997001800" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="contact-btn btn-phone" href="tel:+265997001800">Foni (0997001800)</a>
+          <a class="contact-btn btn-email" href="mailto:fredlisiton@gmail.com">Email</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Admin Tab Panel -->
+  <main class="container">
+    <section id="admin" class="card admin-panel" hidden>
+      <h3>Admin Panel</h3>
+
+      <div id="adminLoginBox">
+        <p>Enter the admin password to edit announcements, share materials, and update ministry images.</p>
+        <div class="admin-row">
+          <input type="password" id="adminPasswordInput" placeholder="Enter admin password" />
+          <button type="button" id="adminLoginBtn" class="btn-primary">Unlock Admin</button>
+        </div>
+        <p id="adminAuthMsg" class="status-msg"></p>
+      </div>
+
+      <div id="adminWorkspace" hidden>
+        <div class="admin-actions-top">
+          <button type="button" id="adminLockBtn" class="btn-secondary">Lock Panel</button>
+          <button type="button" id="resetDefaultsBtn" class="btn-danger">Reset Defaults</button>
+        </div>
+
+        <form id="contentForm" class="admin-form">
+          <h4>Edit Site Text &amp; Phunziro Latsopano</h4>
+          <label>
+            Cholinga / Welcoming Message
+            <textarea id="inputWelcomeMessage" rows="4" required></textarea>
+          </label>
+          <label>
+            Mutu wa Phunziro Latsopano
+            <input type="text" id="inputLessonTitle" required />
+          </label>
+          <label>
+            Kwezani Chikalata cha Phunziro Latsopano (PDF, DOC, DOCX, TXT)
+            <input type="file" id="inputLessonFile" accept=".pdf,.doc,.docx,.txt" />
+          </label>
+          <label>
+            Kapena Linki ya Chikalata (ngati chili pa Drive/GitHub)
+            <input type="text" id="inputLessonUrl" placeholder="files/phunziro-latsopano.pdf" />
+          </label>
+          <label>
+            Hero Subtitle
+            <input type="text" id="inputHeroSubtitle" required />
+          </label>
+          <label>
+            Welcome Label (Chichewa)
+            <input type="text" id="inputWelcomeLabel" required />
+          </label>
+          <label>
+            Ziphunzitso Text
+            <textarea id="inputZiphunzitso" rows="3" required></textarea>
+          </label>
+          <label>
+            Bible Studies Text
+            <textarea id="inputBibleStudies" rows="3" required></textarea>
+          </label>
+          <button type="submit" class="btn-primary">Save Text Updates</button>
+        </form>
+
+        <form id="materialForm" class="admin-form">
+          <h4>Share Material / Link</h4>
+          <label>
+            Material Title
+            <input type="text" id="inputMaterialTitle" placeholder="e.g., Study Guide PDF" required />
+          </label>
+          <label>
+            Resource URL (Google Drive, YouTube, etc.)
+            <input type="url" id="inputMaterialUrl" placeholder="https://..." required />
+          </label>
+          <button type="submit" class="btn-primary">Add Material</button>
+          <ul id="adminMaterialsList" class="admin-manage-list"></ul>
+        </form>
+
+        <form id="imageForm" class="admin-form">
+          <h4>Add Ministry Image</h4>
+          <label>
+            Caption
+            <input type="text" id="inputImageCaption" placeholder="e.g., Fellowship gathering" required />
+          </label>
+          <label>
+            Upload Image File (stored locally in browser)
+            <input type="file" id="inputImageFile" accept="image/*" />
+          </label>
+          <label>
+            Or Image URL / Filename
+            <input type="text" id="inputImageUrl" placeholder="e.g., fellowship.jpg or https://..." />
+          </label>
+          <button type="submit" class="btn-primary">Add Image to Gallery</button>
+          <ul id="adminImagesList" class="admin-manage-list"></ul>
+        </form>
+
+        <form id="passwordForm" class="admin-form">
+          <h4>Change Admin Password</h4>
+          <label>
+            Current Password
+            <input type="password" id="currentPassInput" required />
+          </label>
+          <label>
+            New Password (at least 6 characters)
+            <input type="password" id="newPassInput" minlength="6" required />
+          </label>
+          <button type="submit" class="btn-primary">Update Password</button>
+        </form>
+
+        <p id="adminSaveMsg" class="status-msg"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Last Warning Ministry &bull; 0997001800 &bull; fredlisiton@gmail.com</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
